@@ -1,0 +1,19 @@
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Seeker: tags made $\uparrow$} & \multicolumn{2}{c}{Hider: tags conceded $\downarrow$} \\
+ & train maps & held-out maps & train maps & held-out maps \\
+\midrule
+Supervised latent, belief actor (ours) & 1.01 [0.84, 1.18] & 1.00 [0.83, 1.16] & 5.92 [5.18, 6.97] & 5.98 [4.96, 7.21] \\
+Supervised latent, uniform grid & 0.86 [0.62, 1.05] & 0.87 [0.71, 1.00] & 5.61 [5.05, 6.26] & 5.71 [5.08, 6.40] \\
+Baseline latent, probe-belief actor & 0.93 [0.83, 1.04] & 1.03 [0.91, 1.15] & 6.03 [4.84, 7.11] & 6.10 [5.11, 6.91] \\
+Baseline latent, uniform grid (Dreamer baseline) & 1.16 [1.02, 1.30] & 1.20 [0.98, 1.38] & 5.78 [5.10, 6.30] & 5.91 [5.31, 6.46] \\
+\textit{Scripted vs scripted (reference)} & 3.10 [2.90, 3.30] & 2.96 [2.73, 3.18] & 3.10 [2.90, 3.30] & 2.96 [2.73, 3.18] \\
+\midrule
+Difference: belief minus uniform grid, supervised latent & +0.15 [-0.16, +0.51] & +0.13 [-0.11, +0.36] & +0.30 [-0.74, +1.49] & +0.27 [-0.68, +1.51] \\
+Difference: belief minus uniform grid, baseline latent & -0.23 [-0.38, -0.07]$^{-}$ & -0.17 [-0.42, +0.09] & +0.25 [-0.34, +0.96] & +0.19 [-0.26, +0.60] \\
+Difference: supervised minus baseline latent, belief actor & +0.08 [-0.16, +0.30] & -0.03 [-0.17, +0.12] & -0.11 [-1.89, +2.10] & -0.13 [-1.89, +2.11] \\
+Difference: supervised minus baseline latent, uniform grid & -0.30 [-0.47, -0.13]$^{-}$ & -0.33 [-0.47, -0.20]$^{-}$ & -0.16 [-1.13, +0.55] & -0.21 [-1.28, +0.60] \\
+Difference: ours minus Dreamer baseline & -0.15 [-0.41, +0.11] & -0.20 [-0.48, +0.08] & +0.14 [-1.05, +1.79] & +0.06 [-1.47, +1.88] \\
+Interaction & +0.38 [+0.07, +0.69] & +0.30 [+0.11, +0.51] & +0.05 [-1.11, +1.70] & +0.08 [-1.08, +1.72] \\
+\bottomrule
+\end{tabular}

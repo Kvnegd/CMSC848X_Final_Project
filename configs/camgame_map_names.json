@@ -1,0 +1,83 @@
+{
+ "rule": "Rule: the 48 training maps are sorted by mean sightline (``configs/camgame_maps.json`` metrics; ties by id) and split into three groups of 16, numbered by sightline within each group: Close-quarters 1-16 (shortest), Mixed 1-16, Open 1-16. The 12 held-out maps are classified with the training cut-offs (midpoints between the 16th/17th and 32nd/33rd training values) and named \"New close-quarters k\", \"New mixed k\", \"New open k\", again by sightline.",
+ "cutoffs_m": [
+  4.33,
+  4.65
+ ],
+ "train_sightline_ranges_m": {
+  "Close-quarters": [
+   3.72,
+   4.33
+  ],
+  "Mixed": [
+   4.33,
+   4.62
+  ],
+  "Open": [
+   4.68,
+   5.59
+  ]
+ },
+ "names": {
+  "G1o10": "Close-quarters 1",
+  "G40o10": "Close-quarters 2",
+  "G25o10": "Close-quarters 3",
+  "G14o10": "Close-quarters 4",
+  "G26o10": "Close-quarters 5",
+  "G6o10": "Close-quarters 6",
+  "G43o10": "Close-quarters 7",
+  "G27o10": "Close-quarters 8",
+  "G8o10": "Close-quarters 9",
+  "G32o10": "Close-quarters 10",
+  "G22o10": "Close-quarters 11",
+  "G5o10": "Close-quarters 12",
+  "G15o10": "Close-quarters 13",
+  "G41o10": "Close-quarters 14",
+  "G0o10": "Close-quarters 15",
+  "G3o10": "Close-quarters 16",
+  "G42o10": "Mixed 1",
+  "G19o10": "Mixed 2",
+  "G18o10": "Mixed 3",
+  "G20o10": "Mixed 4",
+  "G33o10": "Mixed 5",
+  "G7o10": "Mixed 6",
+  "G44o10": "Mixed 7",
+  "G39o10": "Mixed 8",
+  "G37o10": "Mixed 9",
+  "G45o10": "Mixed 10",
+  "G24o10": "Mixed 11",
+  "G46o10": "Mixed 12",
+  "G11o10": "Mixed 13",
+  "G47o10": "Mixed 14",
+  "G36o10": "Mixed 15",
+  "G4o10": "Mixed 16",
+  "G28o10": "Open 1",
+  "G35o10": "Open 2",
+  "G17o10": "Open 3",
+  "G38o10": "Open 4",
+  "G2o10": "Open 5",
+  "G12o10": "Open 6",
+  "G16o10": "Open 7",
+  "G29o10": "Open 8",
+  "G31o10": "Open 9",
+  "G9o10": "Open 10",
+  "G23o10": "Open 11",
+  "G10o10": "Open 12",
+  "G21o10": "Open 13",
+  "G13o10": "Open 14",
+  "G34o10": "Open 15",
+  "G30o10": "Open 16",
+  "G1000o10": "New close-quarters 1",
+  "G1011o10": "New close-quarters 2",
+  "G1010o10": "New close-quarters 3",
+  "G1007o10": "New close-quarters 4",
+  "G1009o10": "New mixed 1",
+  "G1001o10": "New mixed 2",
+  "G1005o10": "New mixed 3",
+  "G1008o10": "New mixed 4",
+  "G1002o10": "New open 1",
+  "G1006o10": "New open 2",
+  "G1004o10": "New open 3",
+  "G1003o10": "New open 4"
+ }
+}

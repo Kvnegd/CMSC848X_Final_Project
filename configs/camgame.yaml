@@ -1,0 +1,66 @@
+# Camera-game Dreamer configs (docs/CAMGAME.md). Merged on top of NM512 `defaults` by
+# dreamer/camgame_agent.py:load_config. Separate from configs/hideseek.yaml (legacy env-v3 runs).
+camgame:
+  device: 'cuda:0'
+  compile: False
+  precision: 32
+  num_actions: 27
+  layout: 'H'               # hallway map (layouts.py); 'D' = the pillars runs of 2026-12-06
+  encoder: {mlp_keys: '^(pose|clock)$', cnn_keys: '^(image|map)$', cnn_depth: 32, kernel_size: 4, minres: 4, mlp_layers: 2, mlp_units: 256, symlog_inputs: True}
+  decoder: {mlp_keys: '^(pose|clock)$', cnn_keys: '^image$', cnn_depth: 32, kernel_size: 4, minres: 4, mlp_layers: 2, mlp_units: 256, cnn_sigmoid: False, image_dist: mse, vector_dist: symlog_mse, outscale: 1.0}
+  actor: {layers: 2, dist: 'onehot', entropy: 3e-4, unimix_ratio: 0.01, std: 'none', min_std: 0.1, max_std: 1.0, temp: 0.1, lr: 3e-5, eps: 1e-5, grad_clip: 100.0, outscale: 1.0}
+  imag_gradient: 'reinforce'
+  discount: 0.99
+  batch_size: 16
+  batch_length: 64
+  dyn_scale: 0.5
+  rep_scale: 0.1
+  kl_free: 1.0
+  aux_mode: 'off'           # the legacy 2-D OpponentHead is not used here
+  # Opponent-position belief (categorical over walkable cells of the 0.5 m grid)
+  belief_scale: 1.0         # weight of the cross-entropy in the world-model loss
+  belief_grad: True         # the belief loss shapes the latent (common to every actor arm)
+  belief_burnin: 8          # chunk steps without a loss after a mid-round chunk start
+  actor_input: 'belief'     # belief | prior (matched control: uniform map prior of the same shape)
+  # Actor-critic recipe switches (defaults = NM512 behaviour used by every run before 2026-12-07 16:00):
+  finite_horizon: False     # cut imagined returns at the end of the scored round (from each start's public clock)
+  actor_burnin: 0           # leave out imagination starts in the first N steps of a mid-round chunk (memoryless latent)
+  replay_coverage: 'chunk'  # chunk (NM512: uniform chunk starts) | uniform_step (every step of a round ~equally)
+  coverage_bonus: {scale: 0.0, cell_m: 2.0, cap_cells: 50}
+  exposure_head: False      # world-model head: P(the opponent's camera shows me) (priv_exposed; training target only)
+  exposure_scale: 1.0       # weight of its cross-entropy in the world-model loss
+  exposure_penalty: 0.0     # Hider: imagined reward -= this x P(exposed) per step (0 = off)
+  actor_terminal_mask: False  # True: no actor loss / entropy for actions at or after the buzzer (recipe_v3)
+  grid_embed: 256
+  belief_hidden: 512
+  belief_kind: 'head'       # head (decoded from the latent each step) | filter (dreamer/camgame_filter.py)
+# The pillars layout (earlier runs): --configs camgame pillars
+pillars: {layout: 'D'}
+# Corrected actor-critic recipe (docs/CAMGAME_AUDIT.md section 8; recorded before any arm was trained):
+recipe_v2: {finite_horizon: True, actor_burnin: 8, replay_coverage: 'uniform_step'}
+# Redesign (docs/REDESIGN_PLAN.md, review RD-08): no actor loss or entropy bonus for actions at or after the buzzer.
+recipe_v3: {finite_horizon: True, actor_burnin: 8, replay_coverage: 'uniform_step', actor_terminal_mask: True}
+# Seeker coverage bonus pilot (docs/CAMGAME_AUDIT.md 9.2): 0.01 per first-visited 2 m cell, at most 50 cells (0.5) per round.
+cov_bonus: {coverage_bonus: {scale: 0.01, cell_m: 2.0, cap_cells: 50}}
+# Exposure head only (fit and validated on the latent it is used with), and the Hider exposure penalty
+# (approved 2026-12-07: 0.002 per step on which the Seeker's camera shows the Hider; at most 0.9 per round, < 1 tag).
+exposure: {exposure_head: True}
+hider_exposure: {exposure_head: True, exposure_penalty: 0.002}
+# Redesign (Kevin 2026-12-08, review RD-10): 0.0012 per visible step keeps the 150 s round bound at 0.9 (< one tag).
+hider_exposure_r: {exposure_head: True, exposure_penalty: 0.0012}
+# Development pilot: one moderately larger entropy bonus (default 3e-4).
+ent_1e3: {actor: {entropy: 1e-3}}
+# Matched-actor arms (docs/CAMGAME.md step 5): identical except the grid the actor reads.
+arm_belief: {actor_input: 'belief'}
+arm_prior: {actor_input: 'prior'}
+# Ablation A3 (docs/CAMGAME_DECISIONS.md): belief head trained as a detached probe (no gradient into the latent).
+probe_belief: {belief_grad: False}
+# Half-width model (GPU-throughput option; docs/CAMGAME.md "Compute").
+small: {dyn_hidden: 256, dyn_deter: 256, dyn_discrete: 16, units: 256, grid_embed: 128, belief_hidden: 256,
+  encoder: {cnn_depth: 16, mlp_units: 128}, decoder: {cnn_depth: 16, mlp_units: 128}}
+# Small CPU model for tests.
+tiny_cpu: {device: 'cpu', dyn_hidden: 64, dyn_deter: 64, dyn_stoch: 8, dyn_discrete: 8, units: 64, grid_embed: 32,
+  encoder: {cnn_depth: 8, mlp_layers: 1, mlp_units: 32}, decoder: {cnn_depth: 8, mlp_layers: 1, mlp_units: 32},
+  actor: {layers: 1}, critic: {layers: 1}, reward_head: {layers: 1}, cont_head: {layers: 1}, batch_size: 2, batch_length: 16}
+# Filtered belief (docs/FILTER_BELIEF_PLAN.md): learnable histogram filter over the 0.5 m cells; needs config.role.
+filter: {belief_kind: 'filter', filter_channels: 32, filter_bearing: 9, filter_substeps: 2, filter_eps: 0.05, filter_eta: 0.0001, filter_det_scale: 1.0}

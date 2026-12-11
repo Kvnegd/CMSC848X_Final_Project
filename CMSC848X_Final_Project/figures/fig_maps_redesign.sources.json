@@ -1,0 +1,46 @@
+{
+ "seeds": [
+  0,
+  1,
+  3,
+  5,
+  11
+ ],
+ "study": "runs/camgame/redesign/study_v1.json",
+ "settings": [
+  {
+   "openness": 0.0,
+   "round_s": 90.0,
+   "freeze_s": 5.0,
+   "pair": "scripted_medium/scripted_medium",
+   "mean_sightline_m": 3.19,
+   "tags_per_round": 2.96,
+   "tags_per_min": 1.97,
+   "seen_share": 0.24,
+   "sightings_per_min": 8.15,
+   "losses_per_min": 7.92,
+   "sighting_dist_median_m": 4.28,
+   "sightings_beyond_6m": 0.327,
+   "releases_hider_hidden": 0.837,
+   "reacq_median_s": 1.8,
+   "never_reacquired": 0.109
+  },
+  {
+   "openness": 1.0,
+   "round_s": 150.0,
+   "freeze_s": 8.0,
+   "pair": "scripted_medium/scripted_medium",
+   "mean_sightline_m": 4.59,
+   "tags_per_round": 5.52,
+   "tags_per_min": 2.21,
+   "seen_share": 0.314,
+   "sightings_per_min": 10.66,
+   "losses_per_min": 10.53,
+   "sighting_dist_median_m": 6.22,
+   "sightings_beyond_6m": 0.514,
+   "releases_hider_hidden": 0.945,
+   "reacq_median_s": 2.4,
+   "never_reacquired": 0.071
+  }
+ ]
+}

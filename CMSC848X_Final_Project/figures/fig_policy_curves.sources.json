@@ -1,0 +1,5 @@
+{
+ "curves": "runs/camgame/eval/curves_{GR,VR}/",
+ "tests": "runs/camgame/eval/analysis_r1_*_c{60,120}.json",
+ "scripted": "runs/camgame/eval/scripted_ref_r1/"
+}

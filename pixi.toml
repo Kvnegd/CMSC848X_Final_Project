@@ -1,0 +1,46 @@
+# Pixi workspace for CMSC 848X Hide-and-Seek.
+# Python 3.10 comes from conda-forge; the NM512 stack (AGENTS.md §7.1) comes from PyPI,
+# pinned to the versions in NM512/dreamerv3-torch@6ef8646 requirements.txt.
+# Do not add dependencies without a human approving it in the PR (AGENTS.md §0.5, §11).
+
+[workspace]
+name = "cmsc848x-hide-and-seek"
+channels = ["conda-forge"]
+platforms = ["linux-64", "win-64", "osx-arm64"]
+
+[dependencies]
+python = "3.10.*"
+pip = "*"
+nodejs = ">=20,<23"
+
+[pypi-dependencies]
+numpy = "==1.23.5"
+gym = "==0.22.0"
+"ruamel.yaml" = "==0.17.4"
+tensorboard = "==2.17.1"
+moviepy = "==1.0.3"
+einops = "==0.3.0"
+pytest = "*"        # test runner (AGENTS.md §0.4)
+# Approved by Gavin 2026-11-26. Adapters / offline rendering ONLY; never imported by hideseek/env/core.py.
+gymnasium = "==1.4.0"   # PPO adapter (hideseek/env/adapters/gymnasium_env.py)
+matplotlib = "==3.10.9"   # offline frame renderer (hideseek/env/render.py), Agg backend only
+
+# CUDA 12.1 wheels on Linux/Windows (RTX 4070 locally, A100 on Zaratan).
+[target.linux-64.pypi-dependencies]
+torch = { version = "==2.4.1", index = "https://download.pytorch.org/whl/cu121" }
+
+[target.win-64.pypi-dependencies]
+torch = { version = "==2.4.1", index = "https://download.pytorch.org/whl/cu121" }
+
+# macOS has no CUDA; plain PyPI wheel (CPU / MPS). Use the debug_cpu config there.
+[target.osx-arm64.pypi-dependencies]
+torch = "==2.4.1"
+
+# Make the repo's packages (hideseek/, dreamer/, baselines/) importable without installing them.
+[activation.env]
+PYTHONPATH = "$PIXI_PROJECT_ROOT"
+
+[tasks]
+test = "pytest -q"
+test-slow = "pytest -q -m slow"
+check-torch = "python -c \"import torch, numpy, gym; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.version.cuda); print('numpy', numpy.__version__, 'gym', gym.__version__)\""

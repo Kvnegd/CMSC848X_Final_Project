@@ -1,0 +1,465 @@
+{
+ "inputs": [
+  "runs/camgame/diagnosis/stage_r1/GR_hider_ckpt_12000.json",
+  "runs/camgame/diagnosis/stage_r1/GR_hider_ckpt_18000.json",
+  "runs/camgame/diagnosis/stage_r1/GR_hider_ckpt_6000.json",
+  "runs/camgame/diagnosis/stage_r1/GR_seeker_ckpt_12000.json",
+  "runs/camgame/diagnosis/stage_r1/GR_seeker_ckpt_18000.json",
+  "runs/camgame/diagnosis/stage_r1/GR_seeker_ckpt_6000.json",
+  "runs/camgame/diagnosis/stage_r1/VR_hider_ckpt_12000.json",
+  "runs/camgame/diagnosis/stage_r1/VR_hider_ckpt_18000.json",
+  "runs/camgame/diagnosis/stage_r1/VR_hider_ckpt_6000.json",
+  "runs/camgame/diagnosis/stage_r1/VR_seeker_ckpt_12000.json",
+  "runs/camgame/diagnosis/stage_r1/VR_seeker_ckpt_18000.json",
+  "runs/camgame/diagnosis/stage_r1/VR_seeker_ckpt_6000.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_hider_s0_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_hider_s0_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_hider_s0_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_hider_s1_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_hider_s1_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_hider_s1_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_hider_s2_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_hider_s2_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_hider_s2_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_seeker_s0_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_seeker_s0_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_seeker_s0_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_seeker_s1_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_seeker_s1_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_seeker_s1_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_seeker_s2_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_seeker_s2_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/GR_seeker_s2_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_hider_s0_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_hider_s0_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_hider_s0_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_hider_s1_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_hider_s1_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_hider_s1_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_hider_s2_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_hider_s2_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_hider_s2_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_seeker_s0_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_seeker_s0_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_seeker_s0_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_seeker_s1_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_seeker_s1_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_seeker_s1_c60.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_seeker_s2_c120.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_seeker_s2_c30.json",
+  "runs/camgame/diagnosis/stage_r1_phase2/VR_seeker_s2_c60.json"
+ ],
+ "rounds": 50,
+ "split": "runs/camgame/chases/r1/heldout",
+ "x": "world-model updates; cycle c at 18000 + (c - 1) * 188",
+ "values": {
+  "seeker/GR/visible/err_mean_m": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    2.98748918506012,
+    2.1797504939087604,
+    1.8962950113393016,
+    2.0653618751146325,
+    1.9633266839258414,
+    1.8816094477235292
+   ],
+   "min": [
+    2.98748918506012,
+    2.1797504939087604,
+    1.8962950113393016,
+    2.017791718626279,
+    1.9235593933163861,
+    1.8756542121763569
+   ],
+   "max": [
+    2.98748918506012,
+    2.1797504939087604,
+    1.8962950113393016,
+    2.093592156225804,
+    1.9849042862514001,
+    1.887065442071728
+   ]
+  },
+  "seeker/VR/visible/err_mean_m": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    4.074521917061512,
+    3.0812398631750813,
+    2.816938156634013,
+    3.0794224204654284,
+    2.8604853608042156,
+    2.6750977362655246
+   ],
+   "min": [
+    4.074521917061512,
+    3.0812398631750813,
+    2.816938156634013,
+    2.962064568320656,
+    2.743941423994145,
+    2.6606465662318453
+   ],
+   "max": [
+    4.074521917061512,
+    3.0812398631750813,
+    2.816938156634013,
+    3.2623877161531056,
+    2.970997773102512,
+    2.6920602780794947
+   ]
+  },
+  "seeker/GR/seen_then_lost/err_mean_m": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    7.598849301921246,
+    6.947371469448124,
+    6.600441645113994,
+    6.737728340303633,
+    6.635015706616521,
+    7.019973021451562
+   ],
+   "min": [
+    7.598849301921246,
+    6.947371469448124,
+    6.600441645113994,
+    6.625939846521037,
+    6.56457816199844,
+    6.867382210239457
+   ],
+   "max": [
+    7.598849301921246,
+    6.947371469448124,
+    6.600441645113994,
+    6.915658958647504,
+    6.735332853231901,
+    7.132304498074816
+   ]
+  },
+  "seeker/VR/seen_then_lost/err_mean_m": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    8.2733433643683,
+    7.879861182244625,
+    7.711468186318707,
+    8.252163921327773,
+    8.233520447762489,
+    8.39749838053524
+   ],
+   "min": [
+    8.2733433643683,
+    7.879861182244625,
+    7.711468186318707,
+    8.111204366820594,
+    8.186766843658935,
+    8.237621319010897
+   ],
+   "max": [
+    8.2733433643683,
+    7.879861182244625,
+    7.711468186318707,
+    8.490691272026671,
+    8.3083658551868,
+    8.512013991087388
+   ]
+  },
+  "seeker/GR/seen_then_lost/hdr90_hit": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    92.26243287415363,
+    87.30329208498716,
+    85.20196124212,
+    65.91018756323449,
+    55.98101019534594,
+    44.376994318624014
+   ],
+   "min": [
+    92.26243287415363,
+    87.30329208498716,
+    85.20196124212,
+    65.0618725192622,
+    54.86341349521363,
+    44.07658183516227
+   ],
+   "max": [
+    92.26243287415363,
+    87.30329208498716,
+    85.20196124212,
+    67.47606817651179,
+    56.76862012607985,
+    44.72565958440345
+   ]
+  },
+  "seeker/VR/seen_then_lost/hdr90_hit": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    89.89493345785664,
+    87.06514125612888,
+    85.79967312631334,
+    71.53708459802318,
+    67.57101719978208,
+    56.320336212934855
+   ],
+   "min": [
+    89.89493345785664,
+    87.06514125612888,
+    85.79967312631334,
+    71.34251692738735,
+    66.86901704412794,
+    55.35839364931123
+   ],
+   "max": [
+    89.89493345785664,
+    87.06514125612888,
+    85.79967312631334,
+    71.90754144291385,
+    68.7695540508989,
+    57.763250058370296
+   ]
+  },
+  "hider/GR/visible/err_mean_m": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    2.7156015998933203,
+    1.8437695688528315,
+    1.5003923959494994,
+    1.4735279651045528,
+    1.3844322681828027,
+    1.3075536570829813
+   ],
+   "min": [
+    2.7156015998933203,
+    1.8437695688528315,
+    1.5003923959494994,
+    1.4557576556968828,
+    1.3723557568408542,
+    1.2924611169323545
+   ],
+   "max": [
+    2.7156015998933203,
+    1.8437695688528315,
+    1.5003923959494994,
+    1.4980758625661732,
+    1.4053679261775192,
+    1.3228701359279373
+   ]
+  },
+  "hider/VR/visible/err_mean_m": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    3.4962944037737618,
+    2.770748367546542,
+    2.44332060946094,
+    2.4622524692976793,
+    2.2773924892853117,
+    2.1195567568343243
+   ],
+   "min": [
+    3.4962944037737618,
+    2.770748367546542,
+    2.44332060946094,
+    2.420363373841871,
+    2.242350742437831,
+    2.0453088695715325
+   ],
+   "max": [
+    3.4962944037737618,
+    2.770748367546542,
+    2.44332060946094,
+    2.5239038606503255,
+    2.320549630112709,
+    2.162164089781228
+   ]
+  },
+  "hider/GR/seen_then_lost/err_mean_m": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    4.712638746522822,
+    4.265547277677068,
+    4.148243650568634,
+    4.269915423856754,
+    4.2179013570409225,
+    4.403969024882801
+   ],
+   "min": [
+    4.712638746522822,
+    4.265547277677068,
+    4.148243650568634,
+    4.222012928610411,
+    4.171807419137038,
+    4.369410457915653
+   ],
+   "max": [
+    4.712638746522822,
+    4.265547277677068,
+    4.148243650568634,
+    4.316415261314043,
+    4.283922000649007,
+    4.436563822327491
+   ]
+  },
+  "hider/VR/seen_then_lost/err_mean_m": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    6.152736531937343,
+    5.80236598667396,
+    5.656548574914996,
+    5.819230890691329,
+    5.802690543276559,
+    5.793458952652844
+   ],
+   "min": [
+    6.152736531937343,
+    5.80236598667396,
+    5.656548574914996,
+    5.752631543071845,
+    5.782109558746465,
+    5.7835881019893804
+   ],
+   "max": [
+    6.152736531937343,
+    5.80236598667396,
+    5.656548574914996,
+    5.907123793991535,
+    5.814813594920413,
+    5.801167964937728
+   ]
+  },
+  "hider/GR/seen_then_lost/hdr90_hit": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    90.1279349051517,
+    88.07411401401892,
+    83.31944512523896,
+    62.091727529696264,
+    54.10519092201363,
+    39.13206868944332
+   ],
+   "min": [
+    90.1279349051517,
+    88.07411401401892,
+    83.31944512523896,
+    61.45286995735503,
+    52.139600999950986,
+    38.46870251458262
+   ],
+   "max": [
+    90.1279349051517,
+    88.07411401401892,
+    83.31944512523896,
+    63.21258761825401,
+    55.35512965050733,
+    40.02744963482182
+   ]
+  },
+  "hider/VR/seen_then_lost/hdr90_hit": {
+   "x_updates": [
+    6000,
+    12000,
+    18000,
+    23452,
+    29092,
+    40372
+   ],
+   "mean": [
+    90.05440909759326,
+    85.16739375520808,
+    82.34400274496349,
+    65.2664085093868,
+    56.657353397709265,
+    45.28862964233779
+   ],
+   "min": [
+    90.05440909759326,
+    85.16739375520808,
+    82.34400274496349,
+    63.96255085535023,
+    55.47767266310475,
+    44.64487034949267
+   ],
+   "max": [
+    90.05440909759326,
+    85.16739375520808,
+    82.34400274496349,
+    66.00166658497133,
+    57.7569726974168,
+    46.51732758198128
+   ]
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "chase": "runs/camgame/chases/v6/heldout/round_50002.npz",
+ "t": 89,
+ "steps": [
+  87,
+  94,
+  104
+ ],
+ "imag_steps": [
+  4,
+  8,
+  12
+ ],
+ "ckpt": "runs/camgame/tracker_F/seeker_s0/ckpt_12000.pt",
+ "layout": "G16"
+}

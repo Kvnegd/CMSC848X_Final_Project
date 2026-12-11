@@ -1,0 +1,23 @@
+{
+ "round": "runs/camgame/chases/r1/heldout/round_50002.npz",
+ "round_seed": 50002,
+ "layout": "G16o10",
+ "role": "hider",
+ "ckpt": "runs/camgame/tracker_R/hider_s0/ckpt_18000.pt",
+ "steps": [
+  149,
+  150,
+  154,
+  164,
+  179
+ ],
+ "errors_m": [
+  1.6001156451009348,
+  1.180514404851804,
+  1.6366360879345383,
+  2.63445808048513,
+  3.4661259654846233
+ ],
+ "vmax": 0.13675116002559662,
+ "rule": "first encounter in seed order: >=3 steps in view, then >=30 out of view, Seeker not frozen"
+}

@@ -1,0 +1,22 @@
+scratch/
+runs/
+*.pt
+*.npz
+scripts/slurm/cluster.env
+__pycache__/
+# pixi: the environment is local; pixi.toml and pixi.lock ARE committed
+.pixi/
+*.egg-info/
+
+# DreamCatcher browser agents: weights and parity references are release assets (docs/DREAMCATCHER_REPRODUCE.md)
+web/arena/agents/*.bin
+web/arena/agents/*_parity.json
+
+# Local render reviews, raw presentation records and LaTeX build products
+presentation-assets/
+*.aux
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk

@@ -1,0 +1,6 @@
+{
+ "chase": "runs/camgame/chases/v4/heldout/round_50000.npz",
+ "t": 102,
+ "role": "seeker",
+ "ckpt": "runs/camgame/tracker_G/seeker_s0/ckpt_12000.pt"
+}

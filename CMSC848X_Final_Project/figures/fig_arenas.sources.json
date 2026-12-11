@@ -1,0 +1,17 @@
+{
+ "round": "runs/camgame/chases/r1/heldout/round_50000.npz",
+ "step": 350,
+ "layout": "G12o10",
+ "arenas": [
+  "G1o10",
+  "G39o10",
+  "G30o10"
+ ],
+ "display_names": {
+  "G12o10": "Open 6",
+  "G1o10": "Close-quarters 1",
+  "G39o10": "Mixed 8",
+  "G30o10": "Open 16"
+ },
+ "rule": "min / median / max mean sightline of the other training maps"
+}

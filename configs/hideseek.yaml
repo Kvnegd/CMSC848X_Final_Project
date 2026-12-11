@@ -1,0 +1,56 @@
+# NM512 config blocks for hide-and-seek (AGENTS.md §7.4). dreamer/nm512/dreamer.py merges this
+# file on top of its own configs.yaml (PATCHES.md, patch 3). Usage:
+#   pixi run python dreamer/nm512/dreamer.py --configs hideseek ours debug_cpu --logdir runs/smoke/ours
+hideseek:
+  task: hideseek_seeker
+  steps: 5e5
+  action_repeat: 1
+  time_limit: 150
+  envs: 8
+  parallel: False
+  train_ratio: 256
+  batch_size: 16
+  batch_length: 64
+  prefill: 5000
+  eval_every: 1e4
+  eval_episode_num: 10      # quick TB signal only; real eval = hideseek/eval/evaluate.py
+  log_every: 1e4
+  video_pred_log: False
+  compile: True             # set False locally / on Windows
+  encoder: {mlp_keys: '^(lidar|ego_pose|ego_vel|opp_rel|opp_visible|prep_timer|is_injured|tag_cooldown)$', cnn_keys: '$^', mlp_layers: 3, mlp_units: 512}
+  decoder: {mlp_keys: '^(lidar|ego_pose|ego_vel|opp_rel|opp_visible|prep_timer|is_injured|tag_cooldown)$', cnn_keys: '$^', mlp_layers: 3, mlp_units: 512}
+  actor: {dist: 'onehot', std: 'none'}
+  imag_gradient: 'reinforce'
+  dyn_scale: 0.5
+  rep_scale: 0.1
+  kl_free: 1.0
+  aux_mode: probe           # off | probe | grad
+  aux_input: feat           # feat | stoch
+  beta_aux: 5.0
+  aux_burnin: 16
+  align_episode_starts: False
+  critic_priv: False        # dv3_pc (patch point 9): dropped 2026-12-04, never read
+  opponent: scripted_medium # scripted_{easy,medium,hard} | random | random_walk | ckpt:<path> | pool:<dir> (Stage 2)
+  # Patch point 8 (dreamer.main):
+  ckpt_every: 5e4           # env steps between ckpt_{step}.pt snapshots (0 = off)
+  save_gen: ''              # e.g. gen1_seeker -> writes gen1_seeker.pt at the end
+  init_from: ''             # checkpoint to initialize weights from when logdir has no latest.pt
+  prefill_policy: random    # random | agent (prefill with the loaded policy, Stage 2)
+  wm_warmup_updates: 0      # world-model-only updates after prefill on a fresh run (Stage 2: 5000)
+ours:    {aux_mode: grad}
+dv3:     {aux_mode: probe}
+dv3_pc:  {aux_mode: probe, critic_priv: True}   # dropped method; kept so the leakage test still covers critic_priv
+# Stage 2 phase (AGENTS.md §9): 100k env steps, FIFO replay of 150k, 10k prefill with the loaded policy,
+# 5k world-model-only updates, no pretraining. scripts/lab/run_stage2_chain.sh adds --init_from,
+# --opponent pool:<gens dir> and --save_gen gen{k}_{role}.
+stage2: {steps: 1e5, dataset_size: 150000, prefill: 10000, prefill_policy: agent, pretrain: 0, wm_warmup_updates: 5000}
+# Goes after smoke_tiny in tests of the Stage 2 chain (smoke_tiny would restore pretrain 10).
+stage2_smoke: {prefill_policy: agent, pretrain: 0, wm_warmup_updates: 5}
+debug_cpu: {device: 'cpu', compile: False, steps: 2000, prefill: 300, batch_size: 4, batch_length: 32, envs: 2, eval_every: 1000, log_every: 500}
+# Short end-to-end CUDA run on one local GPU (RTX 4070): training, eval, ckpt_every, save_gen.
+#   pixi run python dreamer/nm512/dreamer.py --configs hideseek ours smoke_gpu --task hideseek_seeker --logdir runs/smoke_gpu/ours/seeker
+# Warm-start check (weights only, fresh optimizer and step counter):
+#   ... --configs hideseek ours smoke_gpu --init_from runs/smoke_gpu/ours/seeker/gen0_seeker.pt --prefill_policy agent --pretrain 0 --save_gen '' --logdir runs/smoke_gpu/ours/seeker_warm
+smoke_gpu: {device: 'cuda:0', compile: False, steps: 6000, prefill: 1000, eval_every: 2500, eval_episode_num: 2, log_every: 500, ckpt_every: 2500, save_gen: gen0_seeker}
+# Tiny CPU model for scripts/smoke_test.sh: plumbing only (minutes, not learning).
+smoke_tiny: {device: 'cpu', compile: False, steps: 300, prefill: 150, batch_size: 4, batch_length: 32, envs: 2, eval_every: 150, eval_episode_num: 1, log_every: 100, ckpt_every: 150, pretrain: 10, dyn_hidden: 64, dyn_deter: 64, dyn_stoch: 8, dyn_discrete: 8, units: 64, encoder: {mlp_layers: 1, mlp_units: 64}, decoder: {mlp_layers: 1, mlp_units: 64}, actor: {layers: 1}, critic: {layers: 1}, reward_head: {layers: 1}, cont_head: {layers: 1}}

@@ -1,0 +1,14 @@
+{
+ "camera": {
+  "round": "runs/camgame/chases/r1/heldout/round_50000.npz",
+  "step": 350,
+  "role": "seeker"
+ },
+ "map": "G12o10",
+ "belief": {
+  "round": "runs/camgame/chases/r1/heldout/round_50002.npz",
+  "step": 179,
+  "ckpt": "runs/camgame/tracker_R/hider_s0/ckpt_18000.pt",
+  "role": "hider"
+ }
+}

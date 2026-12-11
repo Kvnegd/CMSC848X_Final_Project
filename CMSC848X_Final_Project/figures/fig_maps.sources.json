@@ -1,0 +1,17 @@
+{
+ "train": [
+  "H",
+  "G0",
+  "G1",
+  "G3",
+  "G5",
+  "G11"
+ ],
+ "heldout": [
+  "G1000",
+  "G1001",
+  "G1002",
+  "G1004"
+ ],
+ "maps_file": "configs/camgame_maps.json"
+}
